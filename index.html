@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home de HTMLs - Glass Edition Pro</title>
+    <!-- Font Awesome Pro/Free CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #f5f5f7;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+            --text-main: #1d1d1f;
+            --text-sec: #515154;
+            --accent: #0071e3;
+            --accent-hover: #0077ed;
+            --success: #34c759;
+            --danger: #ff3b30;
+            --card-hover: rgba(255, 255, 255, 0.95);
+            --bg-gradient: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+        }
+
+        body.dark-mode {
+            --bg-color: #0b0b0e;
+            --glass-bg: rgba(22, 22, 28, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+            --text-main: #f5f5f7;
+            --text-sec: #a1a1a6;
+            --accent: #0a84ff;
+            --accent-hover: #2997ff;
+            --card-hover: rgba(40, 40, 50, 0.9);
+            --bg-gradient: linear-gradient(135deg, #13131a 0%, #080b10 100%);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); min-height: 100vh; overflow-x: hidden; transition: background-color 0.4s ease, color 0.4s ease; }
+
+        .bg-animation { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; background: var(--bg-gradient); overflow: hidden; }
+        .bg-shape { position: absolute; filter: blur(100px); border-radius: 50%; opacity: 0.55; animation: float 25s infinite alternate ease-in-out; }
+        .shape1 { background: #ff9a9e; width: 45vw; height: 45vw; top: -15%; left: -10%; }
+        .shape2 { background: #a1c4fd; width: 50vw; height: 50vw; bottom: -20%; right: -10%; animation-delay: -6s; }
+        .shape3 { background: #fbc2eb; width: 35vw; height: 35vw; top: 35%; left: 35%; animation-delay: -12s; }
+        body.dark-mode .shape1 { background: #4a154b; }
+        body.dark-mode .shape2 { background: #112d4e; }
+        body.dark-mode .shape3 { background: #183a37; }
+
+        @keyframes float { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(6vw, 4vh) scale(1.1); } }
+
+        .glass { background: var(--glass-bg); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); border: 1px solid var(--glass-border); border-radius: 20px; box-shadow: var(--glass-shadow); }
+
+        .top-nav { position: sticky; top: 15px; margin: 0 15px; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; z-index: 100; gap: 15px; flex-wrap: wrap; }
+        .brand { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; color: var(--text-main); }
+        
+        .mode-badge { font-size: 11px; padding: 4px 10px; border-radius: 10px; font-weight: 700; text-transform: uppercase; background: rgba(255,255,255,0.15); border: 1px solid var(--glass-border); display: flex; align-items: center; gap: 5px; color: var(--text-main); }
+        body.edit-mode .mode-badge { background: var(--accent); color: white; border-color: var(--accent); }
+
+        .search-box { flex-grow: 1; max-width: 320px; padding: 12px 18px; border-radius: 14px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.15); color: var(--text-main); outline: none; font-size: 14px; transition: 0.3s; }
+        .search-box:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,113,227,0.15); }
+        body.dark-mode .search-box { background: rgba(0,0,0,0.25); color: white; }
+
+        .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        button { cursor: pointer; border: none; outline: none; font-weight: 600; transition: 0.2s; }
+        button:active { transform: scale(0.96); }
+
+        .glass-btn { padding: 10px 16px; border-radius: 12px; font-size: 13px; display: flex; align-items: center; gap: 8px; background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text-main); backdrop-filter: blur(10px); }
+        .glass-btn:hover { background: var(--card-hover); transform: translateY(-1px); }
+        .btn-primary { background: var(--accent); color: white; border: none; }
+        .btn-primary:hover { background: var(--accent-hover); color: white; }
+        .btn-success { background: var(--success); color: white; border: none; }
+        .btn-warning { background: #f59e0b; color: white; border: none; }
+
+        .container { padding: 30px 15px; max-width: 1600px; margin: 0 auto; }
+        .edit-only { display: none !important; }
+        body.edit-mode .edit-only { display: flex !important; }
+
+        .store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+        
+        .quick-card { display: flex; flex-direction: column; border-radius: 20px; padding: 1.5rem; position: relative; overflow: hidden; min-height: 210px; border: 1px solid rgba(255,255,255,0.2); color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.12); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease; }
+        .quick-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
+
+        .qc-header { display: flex; justify-content: space-between; align-items: flex-start; z-index: 2; margin-bottom: 12px; }
+        .qc-icon { width: 3.2rem; height: 3.2rem; border-radius: 16px; background: rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; backdrop-filter: blur(10px); }
+        .qc-icon i { font-size: 1.4rem; color: #fff; }
+        
+        .card-actions { display: flex; gap: 6px; }
+        .icon-btn { background: rgba(0,0,0,0.2); border: none; font-size: 13px; width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; cursor: pointer; backdrop-filter: blur(5px); }
+        .icon-btn:hover { background: rgba(0,0,0,0.4); }
+
+        .qc-label { font-size: 1.25rem; font-weight: 800; margin: 0; z-index: 2; cursor: pointer; display: inline-block; text-shadow: 0 2px 4px rgba(0,0,0,0.2); line-height: 1.3; }
+        .qc-label:hover { text-decoration: underline; }
+        .qc-sub { font-size: .75rem; opacity: .85; font-weight: 700; margin-top: .3rem; z-index: 2; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 15px; display: block; }
+        
+        .qc-actions { display: flex; flex-direction: column; gap: 8px; z-index: 2; margin-top: auto; }
+        .qc-row { display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.2); padding: 8px 12px; border-radius: 12px; backdrop-filter: blur(8px); }
+        .qc-btn { background: rgba(255,255,255,0.25); border: none; color: white; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; display: flex; align-items: center; gap: 6px; transition: 0.2s; }
+        .qc-btn:hover { background: rgba(255,255,255,0.95); color: #000; }
+        .qc-arrow { position: absolute; right: 1.25rem; bottom: 1.25rem; font-size: 1.5rem; opacity: 0.2; pointer-events: none; }
+
+        /* Modal Overlay & Base Content */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.6); backdrop-filter: blur(10px); display: flex; justify-content: center; align-items: center; z-index: 1000; opacity: 0; visibility: hidden; transition: 0.3s ease; }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-content { width: 100%; max-width: 540px; padding: 25px; color: var(--text-main); max-height: 92vh; overflow-y: auto; }
+        .form-group { margin-bottom: 14px; }
+        .form-row { display: flex; gap: 12px; }
+        .form-group label { display: block; font-size: 11px; font-weight: 700; color: var(--text-sec); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .form-input { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.4); color: var(--text-main); outline: none; font-size: 14px; transition: 0.3s; }
+        .form-input:focus { border-color: var(--accent); background: rgba(255,255,255,0.7); }
+        body.dark-mode .form-input { background: rgba(0,0,0,0.3); color: white; }
+        body.dark-mode .form-input:focus { background: rgba(0,0,0,0.5); }
+        .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+
+        /* SELECTOR DE COLOR PRO IDÉNTICO AL NODO (Aro + Círculo Dividido + Cuadrado Sat/Bri + Alfa) */
+        .color-picker-custom-container { background: rgba(0,0,0,0.04); border: 1px solid var(--glass-border); border-radius: 16px; padding: 15px; margin-top: 5px; display: flex; flex-direction: column; gap: 15px; }
+        body.dark-mode .color-picker-custom-container { background: rgba(255,255,255,0.02); }
+
+        .cp-top-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+        
+        .cp-ring-container { position: relative; width: 130px; height: 130px; margin: 0 auto; display: flex; justify-content: center; align-items: center; flex-shrink: 0; }
+        canvas.cp-wheel { position: absolute; width: 130px; height: 130px; border-radius: 50%; cursor: crosshair; }
+        .cp-ring-preview { position: absolute; width: 65px; height: 65px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.15); box-shadow: inset 0 2px 6px rgba(0,0,0,0.6), 0 3px 8px rgba(0,0,0,0.3); pointer-events: none; overflow: hidden; display: flex; }
+        
+        /* Círculo comparativo partido en 2 (Izquierda Anterior, Derecha Actual) */
+        .cp-half { width: 50%; height: 100%; position: absolute; top: 0; }
+        .cp-half.prev { left: 0; }
+        .cp-half.curr { right: 0; }
+
+        .cp-wheel-cursor { width: 14px; height: 14px; border: 2.5px solid #fff; border-radius: 50%; position: absolute; transform: translate(-50%, -50%); pointer-events: none; box-shadow: 0 2px 4px rgba(0,0,0,0.6); }
+
+        .cp-lower-section { display: flex; gap: 10px; height: 100px; }
+        .cp-square-wrap { flex: 1; position: relative; border-radius: 8px; overflow: hidden; cursor: crosshair; border: 1px solid rgba(255,255,255,0.15); box-shadow: inset 0 2px 6px rgba(0,0,0,0.5); }
+        .cp-square-bg { position: absolute; top:0; left:0; right:0; bottom:0; background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, #ff0000); }
+        .cp-square-cursor { width: 12px; height: 12px; border: 2px solid #fff; border-radius: 50%; position: absolute; transform: translate(-50%, -50%); pointer-events: none; box-shadow: 0 1px 3px rgba(0,0,0,0.6); z-index: 2; }
+        
+        .cp-alpha-wrap { width: 22px; position: relative; border-radius: 8px; cursor: crosshair; border: 1px solid rgba(255,255,255,0.15); box-shadow: inset 0 2px 6px rgba(0,0,0,0.5); background-image: linear-gradient(45deg, #444 25%, transparent 25%), linear-gradient(-45deg, #444 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #444 75%), linear-gradient(-45deg, transparent 75%, #444 75%); background-size: 8px 8px; background-position: 0 0, 0 4px, 4px -4px, -4px 0px; background-color: #222; }
+        .cp-alpha-bg { position: absolute; top:0; left:0; right:0; bottom:0; border-radius: 7px; }
+        .cp-alpha-cursor { width: 26px; height: 6px; background: #fff; border-radius: 3px; position: absolute; left: -2px; transform: translateY(-50%); pointer-events: none; box-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+        
+        .cp-hex { width: 100%; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: #fff; height: 34px; border-radius: 8px; font-family: monospace; font-size: 13px; text-align: center; font-weight: 600; outline: none; }
+        body.light-mode .cp-hex { background: rgba(255,255,255,0.6); color: #000; }
+
+        .cp-palette-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; justify-content: center; }
+        .cp-preset-dot { width: 20px; height: 20px; border-radius: 50%; cursor: pointer; border: 2px solid rgba(255,255,255,0.4); transition: 0.2s; }
+        .cp-preset-dot:hover { transform: scale(1.15); }
+
+        /* Drop Zone */
+        .drop-zone { border: 2px dashed var(--accent); padding: 30px 20px; text-align: center; border-radius: 16px; background: rgba(0,113,227,0.04); cursor: pointer; transition: 0.3s; }
+        .drop-zone:hover { background: rgba(0,113,227,0.1); border-color: var(--accent-hover); }
+
+        #toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); color: white; padding: 12px 24px; border-radius: 30px; font-weight: 700; font-size: 13px; transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1); z-index: 2000; display: flex; align-items: center; gap: 10px; opacity: 0; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    </style>
+</head>
+<body class="dark-mode">
+
+<!-- BASE DE DATOS LOCAL -->
+<script id="db-data" type="application/json">
+[
+  {
+    "id": "1",
+    "titulo": "Portal Principal",
+    "filename": "index_ejemplo.html",
+    "icon": "fa-rocket",
+    "c1": "#7c3aed",
+    "c2": "#8b5cf6"
+  }
+]
+</script>
+
+<div class="bg-animation">
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+    <div class="bg-shape shape3"></div>
+</div>
+
+<div id="toast"><i class="fa fa-check-circle"></i> Acción realizada</div>
+
+<!-- MODAL CRUD / EDITAR O CREAR -->
+<div class="modal-overlay" id="crudModal">
+    <div class="glass modal-content">
+        <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px;" id="modalTitle">
+            <i class="fa fa-plus-circle text-accent"></i> Agregar Sublink
+        </h3>
+        <input type="hidden" id="mId">
+        
+        <div class="form-group">
+            <label>Título Visible en la Tarjeta</label>
+            <input type="text" class="form-input" id="mTitulo" placeholder="Ej: Dashboard Analítico">
+        </div>
+        
+        <div class="form-group">
+            <label>Nombre del Archivo HTML</label>
+            <input type="text" class="form-input" id="mFilename" placeholder="dashboard.html">
+        </div>
+
+        <div class="form-row">
+            <div class="form-group" style="flex: 1">
+                <label>Categoría / Selector Ícono</label>
+                <select class="form-input" id="mIconSelect" onchange="syncIcon(this.value)">
+                    <option value="fa-file-code">📄 Archivo HTML</option>
+                    <option value="fa-globe">🌐 Web / Portal</option>
+                    <option value="fa-address-book">📖 Contactos</option>
+                    <option value="fa-store">🏪 Tienda / E-commerce</option>
+                    <option value="fa-chart-line">📊 Gráficos y Métricas</option>
+                    <option value="fa-gear">⚙️ Configuración</option>
+                    <option value="fa-user">👤 Perfil / Usuario</option>
+                    <option value="fa-lock">🔒 Seguridad</option>
+                    <option value="fa-envelope">✉️ Correo / Mensajería</option>
+                    <option value="fa-image">🖼️ Galería / Multimedia</option>
+                    <option value="fa-folder">📁 Gestor de Archivos</option>
+                    <option value="fa-rocket">🚀 Proyecto / Despliegue</option>
+                    <option value="fa-laptop-code">💻 Desarrollo / IDE</option>
+                    <option value="fa-shield-halved">🛡️ Privacidad / Escudo</option>
+                    <option value="fa-cart-shopping">🛒 Carrito de Compras</option>
+                    <option value="fa-star">⭐ Destacados</option>
+                    <option value="fa-crown">👑 Membresía / Premium</option>
+                    <option value="fa-fire">🔥 Tendencias</option>
+                    <option value="fa-bolt">⚡ Acciones Rápidas</option>
+                    <option value="fa-database">🗄️ Base de Datos</option>
+                </select>
+            </div>
+            <div class="form-group" style="flex: 1">
+                <label>Ícono FontAwesome personalizado</label>
+                <input type="text" class="form-input" id="mIconText" placeholder="fa-code" oninput="document.getElementById('iconPreview').className='fa ' + this.value">
+            </div>
+            <div class="form-group" style="width: 50px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;">
+                <label>&nbsp;</label>
+                <div style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <i id="iconPreview" class="fa fa-file-code" style="font-size: 20px;"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- SELECTOR DE COLOR PRO (Idéntico al modelo solicitado con círculo comparativo partido en 2) -->
+        <div class="form-group">
+            <label>Personalizador de Color Pro</label>
+            <div class="color-picker-custom-container">
+                <div class="cp-top-row">
+                    <!-- Aro Cromático + Previsualizador Partido en 2 -->
+                    <div class="cp-ring-container">
+                        <canvas id="cpWheelCanvas" class="cp-wheel"></canvas>
+                        <div class="cp-ring-preview" id="cpPreview" title="Izquierda: Anterior / Derecha: Actual">
+                            <div class="cp-half prev" id="cpHalfPrev"></div>
+                            <div class="cp-half curr" id="cpHalfCurr"></div>
+                        </div>
+                        <div class="cp-wheel-cursor" id="cpWheelCursor"></div>
+                    </div>
+
+                    <!-- Cuadrado Sat/Bri y Barra Alfa -->
+                    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 10px;">
+                        <div class="cp-lower-section">
+                            <div class="cp-square-wrap" id="cpSquareWrap">
+                                <div class="cp-square-bg" id="cpSquareBg"></div>
+                                <div class="cp-square-cursor" id="cpSquareCursor"></div>
+                            </div>
+                            <div class="cp-alpha-wrap" id="cpAlphaWrap">
+                                <div class="cp-alpha-bg" id="cpAlphaBg"></div>
+                                <div class="cp-alpha-cursor" id="cpAlphaCursor"></div>
+                            </div>
+                        </div>
+                        <input type="text" class="cp-hex" id="cpHex" readonly>
+                    </div>
+                </div>
+
+                <!-- Paleta de Presets Rpidos -->
+                <div class="cp-palette-presets" id="palettePresets"></div>
+            </div>
+            
+            <!-- Inputs ocultos para mantener compatibilidad con la lógica de guardado -->
+            <input type="hidden" id="mColor1" value="#2563eb">
+            <input type="hidden" id="mColor2" value="#3b82f6">
+        </div>
+
+        <div class="modal-footer">
+            <button class="glass-btn" onclick="closeModal()">Cancelar</button>
+            <button class="glass-btn btn-primary" onclick="saveItem()"><i class="fa fa-save"></i> Guardar Sublink</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL CARGA MASIVA DE HTMLS -->
+<div class="modal-overlay" id="uploadModal">
+    <div class="glass modal-content" style="max-width: 480px;">
+        <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+            <i class="fa fa-file-import text-accent"></i> Importar Archivos HTML
+        </h3>
+        <p class="text-sm mb-4" style="color: var(--text-sec); font-size: 13px; line-height: 1.4;">
+            Selecciona o arrastra múltiples archivos <b>.html</b> de tu proyecto. Extraeremos automáticamente su etiqueta <code>&lt;title&gt;</code> y asignaremos un diseño único.
+        </p>
+        
+        <div class="drop-zone" onclick="document.getElementById('fileInput').click()">
+            <i class="fa fa-cloud-arrow-up" style="font-size: 42px; color: var(--accent); margin-bottom: 12px; display: block;"></i>
+            <p style="font-weight: 700; font-size: 14px; margin-bottom: 4px;">Haz clic aquí o arrastra tus archivos</p>
+            <span style="font-size: 11px; color: var(--text-sec);">Soporta múltiple selección (.html)</span>
+            <input type="file" id="fileInput" multiple accept=".html" style="display: none;" onchange="handleFiles(this.files)">
+        </div>
+
+        <div class="modal-footer" style="margin-top: 20px;">
+            <button class="glass-btn" onclick="closeUploadModal()">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<!-- NAVEGACIÓN SUPERIOR -->
+<nav class="top-nav glass">
+    <div class="brand">
+        <i class="fa fa-cubes" style="color: var(--accent);"></i> HTML MANAGER
+        <div class="mode-badge" id="modeBadge"><i class="fa fa-eye"></i> Vista</div>
+    </div>
+    
+    <input type="text" class="search-box" id="mainSearch" placeholder="🔍 Buscar por título o archivo..." onkeyup="renderUI()">
+    
+    <div class="nav-actions">
+        <button class="glass-btn" onclick="toggleTheme()" title="Cambiar Tema Oscuro/Claro"><i class="fa fa-moon" id="themeIcon"></i></button>
+        <button class="glass-btn btn-warning" onclick="toggleEditMode()"><i class="fa fa-pencil"></i> <span id="editBtnText">Modo Edición</span></button>
+        <button class="glass-btn btn-primary edit-only" onclick="openUploadModal()"><i class="fa fa-file-arrow-up"></i> Cargar HTMLs</button>
+        <button class="glass-btn edit-only" onclick="openModal()"><i class="fa fa-plus"></i> Nuevo</button>
+        <button class="glass-btn btn-success" onclick="exportHTML()" title="Genera y descarga el index.html listo"><i class="fa fa-download"></i> Guardar HTML</button>
+    </div>
+</nav>
+
+<!-- CONTENEDOR PRINCIPAL DE TARJETAS -->
+<div class="container">
+    <div class="store-grid" id="storeList"></div>
+</div>
+
+<script>
+    let appData = [];
+    let isEditMode = false;
+
+    // Estado del selector de color avanzado (idéntico al modelo NODOS)
+    let colorHSVA = { h: 217, s: 0.91, v: 0.97, a: 1 };
+    let previousColorHex = "#2563eb";
+    let isDraggingWheel = false, isDraggingSquare = false, isDraggingAlpha = false;
+
+    const VIBRANT_PALETTE = ['#FF2D55', '#FF3B30', '#FF9500', '#FFCC00', '#34C759', '#00C7BE', '#32ADE6', '#007AFF', '#AF52DE', '#7c3aed'];
+
+    const colorPairs = [
+        ["#7c3aed", "#8b5cf6"], ["#d97706", "#f59e0b"], ["#059669", "#10b981"],
+        ["#e11d48", "#f43f5e"], ["#2563eb", "#3b82f6"], ["#db2777", "#f472b6"],
+        ["#0284c7", "#0ea5e9"], ["#65a30d", "#84cc16"], ["#ca8a04", "#eab308"],
+        ["#0f766e", "#14b8a6"], ["#4f46e5", "#6366f1"], ["#be123c", "#f43f5e"]
+    ];
+
+    function initData() {
+        if (localStorage.getItem('goldpos_theme') === 'light') {
+            document.body.classList.remove('dark-mode');
+            document.getElementById('themeIcon').className = "fa fa-sun";
+        }
+        
+        try {
+            const jsonText = document.getElementById('db-data').textContent.trim();
+            appData = JSON.parse(jsonText);
+        } catch (e) {
+            appData = [];
+        }
+        
+        initAdvancedColorPicker();
+        initPresetsPalette();
+        renderUI();
+    }
+
+    function toggleTheme() {
+        const isDark = document.body.classList.toggle('dark-mode');
+        localStorage.setItem('goldpos_theme', isDark ? 'dark' : 'light');
+        document.getElementById('themeIcon').className = isDark ? "fa fa-moon" : "fa fa-sun";
+    }
+
+    function toggleEditMode() {
+        isEditMode = !isEditMode;
+        document.body.classList.toggle('edit-mode', isEditMode);
+        document.getElementById('modeBadge').innerHTML = isEditMode ? '<i class="fa fa-pencil"></i> Edición' : '<i class="fa fa-eye"></i> Vista';
+        document.getElementById('editBtnText').innerText = isEditMode ? 'Modo Vista' : 'Modo Edición';
+        renderUI();
+    }
+
+    function showToast(msg, isError = false) {
+        const t = document.getElementById("toast");
+        t.innerHTML = (isError ? "<i class='fa fa-triangle-exclamation'></i> " : "<i class='fa fa-circle-check'></i> ") + msg;
+        t.style.background = isError ? "var(--danger)" : "var(--success)";
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 3000);
+    }
+
+    function renderUI() {
+        const query = document.getElementById('mainSearch').value.toLowerCase();
+        const grid = document.getElementById('storeList');
+        grid.innerHTML = "";
+
+        if (appData.length === 0) {
+            grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; opacity: 0.7;">
+                <i class="fa fa-folder-open" style="font-size: 52px; margin-bottom: 15px; color: var(--accent);"></i>
+                <p style="font-size: 15px; font-weight: 500;">No hay sublinks registrados. Activa el <b>Modo Edición</b> y haz clic en <b>"Cargar HTMLs"</b>.</p>
+            </div>`;
+            return;
+        }
+
+        appData.forEach((s) => {
+            if (query && !s.titulo.toLowerCase().includes(query) && !s.filename.toLowerCase().includes(query)) return;
+
+            const icon = s.icon || 'fa-file-code';
+            const c1 = s.c1 || '#2563eb';
+            const c2 = s.c2 || '#3b82f6';
+
+            const card = document.createElement('div');
+            card.className = "quick-card";
+            card.style.background = `linear-gradient(135deg, ${c1}, ${c2})`;
+
+            card.innerHTML = `
+                <div class="qc-header">
+                    <div class="qc-icon"><i class="fa ${icon}"></i></div>
+                    <div class="card-actions edit-only">
+                        <button class="icon-btn" onclick="openModal('${s.id}')" title="Editar configuración"><i class="fa fa-pen"></i></button>
+                        <button class="icon-btn" onclick="deleteItem('${s.id}')" title="Eliminar sublink"><i class="fa fa-trash"></i></button>
+                    </div>
+                </div>
+                
+                <p class="qc-label" onclick="window.location.href='${s.filename}'" title="Abrir ${s.filename}">${s.titulo}</p>
+                <span class="qc-sub"><i class="fa fa-file-code"></i> ${s.filename}</span>
+                
+                <div class="qc-actions">
+                    <div class="qc-row">
+                        <span style="font-size: 11px; opacity: 0.85; font-weight: 600;">Archivo Físico</span>
+                        <a href="${s.filename}" class="qc-btn"><i class="fa fa-arrow-up-right-from-square"></i> Abrir</a>
+                    </div>
+                </div>
+                <i class="fa fa-arrow-right qc-arrow"></i>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    /* --- UTILIDADES DE COLOR (IDÉNTICAS AL HTML DE NODOS) --- */
+    function hexToRgba(hex) {
+        let h = (hex || '#2563eb').replace('#', '');
+        if (h.length === 3) h = h.split('').map(c => c+c).join('');
+        if (h.length === 6) h += 'FF';
+        return { r: parseInt(h.substring(0,2), 16), g: parseInt(h.substring(2,4), 16), b: parseInt(h.substring(4,6), 16), a: parseInt(h.substring(6,8), 16) / 255 };
+    }
+
+    function rgbaToHex(r, g, b, a = 1) {
+        const toHex = (n) => { const hex = Math.round(n).toString(16); return hex.length === 1 ? '0'+hex : hex; };
+        let hex = `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+        if (a < 1) hex += toHex(a * 255);
+        return hex.toUpperCase();
+    }
+
+    function rgbToHsv(r, g, b) {
+        r /= 255; g /= 255; b /= 255;
+        let max = Math.max(r, g, b), min = Math.min(r, g, b);
+        let h, s, v = max, d = max - min;
+        s = max === 0 ? 0 : d / max;
+        if (max === min) h = 0;
+        else {
+            switch(max) {
+                case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                case g: h = (b - r) / d + 2; break;
+                case b: h = (r - g) / d + 4; break;
+            }
+            h /= 6;
+        }
+        return { h: h * 360, s, v };
+    }
+
+    function hsvToRgb(h, s, v) {
+        let r, g, b, i = Math.floor(h / 60), f = h / 60 - i, p = v * (1 - s), q = v * (1 - f * s), t = v * (1 - (1 - f) * s);
+        switch(i % 6) {
+            case 0: r=v, g=t, b=p; break;
+            case 1: r=q, g=v, b=p; break;
+            case 2: r=p, g=v, b=t; break;
+            case 3: r=p, g=q, b=v; break;
+            case 4: r=t, g=p, b=v; break;
+            case 5: r=v, g=p, b=q; break;
+        }
+        return { r: r * 255, g: g * 255, b: b * 255 };
+    }
+
+    /* --- INICIALIZACIÓN Y EVENTOS DEL SELECTOR DE COLOR PRO --- */
+    function initAdvancedColorPicker() {
+        const cpCanvas = document.getElementById('cpWheelCanvas');
+        const cpCtx = cpCanvas.getContext('2d');
+        const width = 130, height = 130;
+        cpCanvas.width = width; cpCanvas.height = height;
+        cpCtx.lineWidth = 22;
+        const ringCenter = 65, ringInnerR = 40;
+
+        for(let angle = 0; angle < 360; angle++) {
+            cpCtx.beginPath();
+            cpCtx.strokeStyle = `hsl(${angle}, 100%, 50%)`;
+            cpCtx.arc(ringCenter, ringCenter, ringInnerR + 11, (angle - 1.5) * Math.PI / 180, (angle + 1.5) * Math.PI / 180);
+            cpCtx.stroke();
+        }
+
+        const cpSquareWrap = document.getElementById('cpSquareWrap');
+        const cpAlphaWrap = document.getElementById('cpAlphaWrap');
+
+        // Eventos del Aro Cromático
+        cpCanvas.addEventListener('mousedown', e => {
+            isDraggingWheel = true;
+            updateWheelFromEvent(e, cpCanvas, ringCenter);
+        });
+
+        // Eventos del Cuadrado Sat/Bri
+        cpSquareWrap.addEventListener('mousedown', e => {
+            isDraggingSquare = true;
+            updateSquareFromEvent(e, cpSquareWrap);
+        });
+
+        // Eventos de la barra Alfa
+        cpAlphaWrap.addEventListener('mousedown', e => {
+            isDraggingAlpha = true;
+            updateAlphaFromEvent(e, cpAlphaWrap);
+        });
+
+        window.addEventListener('mousemove', e => {
+            if (isDraggingWheel) updateWheelFromEvent(e, cpCanvas, ringCenter);
+            if (isDraggingSquare) updateSquareFromEvent(e, cpSquareWrap);
+            if (isDraggingAlpha) updateAlphaFromEvent(e, cpAlphaWrap);
+        });
+
+        window.addEventListener('mouseup', () => {
+            isDraggingWheel = false;
+            isDraggingSquare = false;
+            isDraggingAlpha = false;
+        });
+    }
+
+    function updateWheelFromEvent(e, canvas, center) {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left - center;
+        const y = e.clientY - rect.top - center;
+        let angle = Math.atan2(y, x) * (180 / Math.PI);
+        colorHSVA.h = angle < 0 ? angle + 360 : angle;
+        updatePickerUIState();
+    }
+
+    function updateSquareFromEvent(e, wrap) {
+        const rect = wrap.getBoundingClientRect();
+        colorHSVA.s = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        colorHSVA.v = Math.max(0, Math.min(1, 1 - (e.clientY - rect.top) / rect.height));
+        updatePickerUIState();
+    }
+
+    function updateAlphaFromEvent(e, wrap) {
+        const rect = wrap.getBoundingClientRect();
+        colorHSVA.a = Math.max(0, Math.min(1, 1 - (e.clientY - rect.top) / rect.height));
+        updatePickerUIState();
+    }
+
+    function updatePickerUIState() {
+        const ringCenter = 65, ringInnerR = 40;
+        const angleRad = colorHSVA.h * Math.PI / 180;
+        
+        // Cursor aro
+        const cpWheelCursor = document.getElementById('cpWheelCursor');
+        cpWheelCursor.style.left = `${ringCenter + Math.cos(angleRad) * (ringInnerR + 11)}px`;
+        cpWheelCursor.style.top = `${ringCenter + Math.sin(angleRad) * (ringInnerR + 11)}px`;
+
+        // Fondo y cursor cuadrado
+        const cpSquareBg = document.getElementById('cpSquareBg');
+        const cpSquareWrap = document.getElementById('cpSquareWrap');
+        const cpSquareCursor = document.getElementById('cpSquareCursor');
+        
+        cpSquareBg.style.background = `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(${colorHSVA.h}, 100%, 50%))`;
+        const sqRect = cpSquareWrap.getBoundingClientRect();
+        cpSquareCursor.style.left = `${colorHSVA.s * (sqRect.width || 120)}px`;
+        cpSquareCursor.style.top = `${(1 - colorHSVA.v) * (sqRect.height || 85)}px`;
+
+        // Barra alfa y cursor alfa
+        const rgbPure = hsvToRgb(colorHSVA.h, colorHSVA.s, colorHSVA.v);
+        const cpAlphaBg = document.getElementById('cpAlphaBg');
+        const cpAlphaWrap = document.getElementById('cpAlphaWrap');
+        const cpAlphaCursor = document.getElementById('cpAlphaCursor');
+
+        cpAlphaBg.style.background = `linear-gradient(to bottom, rgba(${rgbPure.r}, ${rgbPure.g}, ${rgbPure.b}, 1), rgba(${rgbPure.r}, ${rgbPure.g}, ${rgbPure.b}, 0))`;
+        const alphaRect = cpAlphaWrap.getBoundingClientRect();
+        cpAlphaCursor.style.top = `${(1 - colorHSVA.a) * (alphaRect.height || 85)}px`;
+
+        // Hexadecimal y previsualizador partido en 2
+        const hexFinal = rgbaToHex(rgbPure.r, rgbPure.g, rgbPure.b, colorHSVA.a);
+        document.getElementById('cpHex').value = hexFinal;
+        document.getElementById('cpHalfCurr').style.background = hexFinal;
+
+        // Asignar a mColor1 y derivar mColor2
+        document.getElementById('mColor1').value = rgbaToHex(rgbPure.r, rgbPure.g, rgbPure.b, 1);
+        const derivedRgb = hsvToRgb((colorHSVA.h + 30) % 360, Math.min(1, colorHSVA.s + 0.1), Math.max(0.2, colorHSVA.v - 0.1));
+        document.getElementById('mColor2').value = rgbaToHex(derivedRgb.r, derivedRgb.g, derivedRgb.b, 1);
+    }
+
+    function initPresetsPalette() {
+        const container = document.getElementById('palettePresets');
+        container.innerHTML = "";
+        VIBRANT_PALETTE.forEach(color => {
+            const dot = document.createElement('div');
+            dot.className = 'cp-preset-dot';
+            dot.style.background = color;
+            dot.onclick = () => {
+                previousColorHex = document.getElementById('mColor1').value;
+                document.getElementById('cpHalfPrev').style.background = previousColorHex;
+                
+                const rgba = hexToRgba(color);
+                const hsv = rgbToHsv(rgba.r, rgba.g, rgba.b);
+                colorHSVA = { h: hsv.h, s: hsv.s, v: hsv.v, a: rgba.a };
+                updatePickerUIState();
+            };
+            container.appendChild(dot);
+        });
+    }
+
+    /* --- GESTIÓN MODAL Y CRUD --- */
+    function openModal(id = "") {
+        document.getElementById('mId').value = id;
+        if (id) {
+            document.getElementById('modalTitle').innerHTML = "<i class='fa fa-pen text-accent'></i> Editar Sublink";
+            const item = appData.find(x => x.id === id);
+            document.getElementById('mTitulo').value = item.titulo;
+            document.getElementById('mFilename').value = item.filename;
+            document.getElementById('mIconText').value = item.icon || 'fa-file-code';
+            document.getElementById('mIconSelect').value = item.icon || 'fa-file-code';
+            previousColorHex = item.c1 || '#2563eb';
+            document.getElementById('mColor1').value = previousColorHex;
+            document.getElementById('mColor2').value = item.c2 || '#3b82f6';
+        } else {
+            document.getElementById('modalTitle').innerHTML = "<i class='fa fa-plus-circle text-accent'></i> Agregar Sublink";
+            document.getElementById('mTitulo').value = "";
+            document.getElementById('mFilename').value = "";
+            document.getElementById('mIconText').value = "fa-file-code";
+            document.getElementById('mIconSelect').value = "fa-file-code";
+            const pair = colorPairs[Math.floor(Math.random() * colorPairs.length)];
+            previousColorHex = pair[0];
+            document.getElementById('mColor1').value = pair[0];
+            document.getElementById('mColor2').value = pair[1];
+        }
+
+        // Configurar círculo partido en 2 (Izquierda anterior, Derecha actual)
+        document.getElementById('cpHalfPrev').style.background = previousColorHex;
+        const rgbaInit = hexToRgba(document.getElementById('mColor1').value);
+        const hsvInit = rgbToHsv(rgbaInit.r, rgbaInit.g, rgbaInit.b);
+        colorHSVA = { h: hsvInit.h, s: hsvInit.s, v: hsvInit.v, a: rgbaInit.a };
+        
+        updatePickerUIState();
+        document.getElementById('iconPreview').className = 'fa ' + document.getElementById('mIconText').value;
+        document.getElementById('crudModal').classList.add('active');
+    }
+
+    function closeModal() { document.getElementById('crudModal').classList.remove('active'); }
+    function openUploadModal() { document.getElementById('uploadModal').classList.add('active'); }
+    function closeUploadModal() { document.getElementById('uploadModal').classList.remove('active'); }
+
+    function syncIcon(val) {
+        document.getElementById('mIconText').value = val;
+        document.getElementById('iconPreview').className = 'fa ' + val;
+    }
+
+    function saveItem() {
+        const id = document.getElementById('mId').value;
+        const titulo = document.getElementById('mTitulo').value.trim();
+        const filename = document.getElementById('mFilename').value.trim();
+        const icon = document.getElementById('mIconText').value.trim() || 'fa-file-code';
+        const c1 = document.getElementById('mColor1').value;
+        const c2 = document.getElementById('mColor2').value;
+
+        if (!titulo || !filename) return showToast("Por favor completa el título y el archivo", true);
+
+        if (id) {
+            const index = appData.findIndex(x => x.id === id);
+            appData[index] = { id, titulo, filename, icon, c1, c2 };
+        } else {
+            appData.push({ id: "id_" + Date.now().toString(), titulo, filename, icon, c1, c2 });
+        }
+
+        renderUI();
+        closeModal();
+        showToast("Sublink guardado correctamente");
+    }
+
+    function deleteItem(id) {
+        if (!confirm("¿Estás seguro de eliminar este sublink?")) return;
+        appData = appData.filter(x => x.id !== id);
+        renderUI();
+        showToast("Sublink eliminado");
+    }
+
+    /* --- CARGA MASIVA INTELIGENTE DE ARCHIVOS HTML --- */
+    function handleFiles(files) {
+        if (!files.length) return;
+
+        let addedCount = 0;
+        Array.from(files).forEach(file => {
+            if (file.name.endsWith('.html') && file.name !== 'index.html') {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const content = e.target.result;
+                    const matches = content.match(/<title[^>]*>(.*?)<\/title>/i);
+                    let title = matches && matches[1] ? matches[1].trim() : file.name.replace('.html', '').replace(/[-_]/g, ' ');
+                    title = title.charAt(0).toUpperCase() + title.slice(1);
+
+                    const pair = colorPairs[Math.floor(Math.random() * colorPairs.length)];
+
+                    if (!appData.some(item => item.filename === file.name)) {
+                        appData.push({
+                            id: "id_" + Date.now() + "_" + Math.random().toString(36).substr(2, 5),
+                            titulo: title,
+                            filename: file.name,
+                            icon: 'fa-file-code',
+                            c1: pair[0],
+                            c2: pair[1]
+                        });
+                        addedCount++;
+                        renderUI();
+                    }
+                };
+                reader.readAsText(file);
+            }
+        });
+
+        setTimeout(() => {
+            closeUploadModal();
+            showToast(`Se importaron ${addedCount} archivos HTML exitosamente`);
+        }, 400);
+    }
+
+    /* --- EXPORTACIÓN DEL INDEX ACTUALIZADO --- */
+    function exportHTML() {
+        const clone = document.cloneNode(true);
+        clone.body.classList.remove('edit-mode'); 
+        
+        clone.getElementById('db-data').textContent = "\n" + JSON.stringify(appData, null, 2) + "\n";
+        clone.getElementById('storeList').innerHTML = "";
+        clone.getElementById('crudModal').classList.remove('active');
+        clone.getElementById('uploadModal').classList.remove('active');
+        clone.getElementById('mainSearch').value = "";
+        
+        const blob = new Blob(["<!DOCTYPE html>\n" + clone.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a"); 
+        a.href = url; 
+        a.download = "index.html";
+        document.body.appendChild(a); 
+        a.click(); 
+        setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 100);
+        
+        showToast("¡index.html generado y descargado con éxito!");
+    }
+
+    initData();
+</script>
+
+</body>
+</html>
