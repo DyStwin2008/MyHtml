@@ -1,16 +1,11 @@
 <!DOCTYPE html>
 <!--
-  INV.ESCBUSQCONF — Escáner · Inventario · Búsqueda · Configuración
-  Archivo único (HTML + CSS + JS). Refactor interno: mismo diseño, mismo
-  comportamiento; solo se reorganizó y comentó el código.
-
+  INV.ESCBUSQCONF — Escáner · Inventario · Búsqueda · Configuración. Archivo único (HTML + CSS + JS). Refactor interno: mismo diseño, mismo comportamiento; solo se reorganizó y comentó el código.
   ORDEN DEL ARCHIVO
     1. <head>      dependencias externas (Tailwind, SheetJS, Font Awesome, fuentes)
     2. <style>     hoja de estilos por secciones (ver banners /* ===== ... ===== */)
-    3. cuerpo      Lobby · Vista previa #home · Escáner · Inventario · Buscar ·
-                   Configuración · modales y capas auxiliares
+    3. cuerpo      Lobby · Vista previa #home · Escáner · Inventario · Buscar ·   Configuración · modales y capas auxiliares
     4. <script>    lógica por secciones (ver banners /* ===== ... ===== */)
-
   RUTAS (solo location.hash, sin history.pushState: funciona desde file://)
     #/lobby                    acceso
     #/scan   #/scan/config     escáner y sus ajustes   (+ #/scan/kb_scan | kb_cant)
@@ -19,7 +14,6 @@
     #/config                   configuración general
     #/home   #/menu            vista previa y menú de secciones
     Se siguen aceptando los hash antiguos (#scan, #busq, #inicio, #scan/#kb_cant).
-
   LOBBY
     Se muestra al abrir si no hay sesión guardada, o al entrar por #/lobby.
     El modo invitado entra con el flujo normal. Para conectar un login real,
